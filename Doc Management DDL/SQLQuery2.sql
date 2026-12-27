@@ -169,9 +169,3 @@ create table document_lock(
 	CONSTRAINT FK_document_lock_locked_by FOREIGN KEY (locked_by) REFERENCES [user](user_id)
 		ON DELETE NO ACTION ON UPDATE NO ACTION
 );
-
-
-
-	if exists (select 1 from inserted)
-		throw 50001, 'Document versions are immutable. Insert a new version instead.', 1;
-end;
