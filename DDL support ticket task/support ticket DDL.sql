@@ -152,21 +152,3 @@ create table ticket_attachment(
 );
 
 
-
-create index IX_user_role on [user](role_id);
-create index IX_ticket_category_parent on ticket_category(parent_category_id);
-create index IX_ticket_requester on ticket(requester_id);
-create index IX_ticket_category on ticket(category_id);
-create index IX_ticket_assignment_agent on ticket_assignment(agent_id);
-create index IX_ticket_assignment_assigned_by on ticket_assignment(assigned_by);
-create index IX_ticket_tag_tag on ticket_tag(tag_id);
-create index IX_ticket_tag_tagged_by on ticket_tag(tagged_by);
-create index IX_ticket_message_ticket on ticket_message(ticket_id);
-create index IX_ticket_message_author on ticket_message(author_id);
-create index IX_ticket_attachment_message on ticket_attachment(message_id);
-create index IX_ticket_attachment_uploaded_by on ticket_attachment(uploaded_by);
-
-
-create index IX_ticket_status on ticket(status);
-create index IX_ticket_priority on ticket(priority);
-create index IX_ticket_created_at on ticket(created_at);
