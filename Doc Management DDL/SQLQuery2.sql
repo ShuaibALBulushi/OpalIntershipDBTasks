@@ -172,55 +172,6 @@ create table document_lock(
 
 
 
-create index IX_user_role on [user](role_id);
-create index IX_user_department on [user](department_id);
-create index IX_user_group_department on user_group(department_id);
-create index IX_group_member_user on group_member(user_id);
-create index IX_folder_department on folder(department_id);
-create index IX_folder_created_by on folder(created_by);
-create index IX_document_folder on document(folder_id);
-create index IX_document_created_by on document(created_by);
-create index IX_document_version_uploaded_by on document_version(uploaded_by);
-create index IX_document_share_user on document_share(user_id);
-create index IX_document_share_shared_by on document_share(shared_by);
-create index IX_document_lock_locked_by on document_lock(locked_by);
-
-
-create index IX_document_status on document(status);
-create index IX_document_created_at on document(created_at);
-create index IX_document_share_expires_at on document_share(expires_at);
-create index IX_document_lock_expires_at on document_lock(expires_at);
-
-
-
-create trigger TR_document_version_sync on document_version
-after insert, delete
-as
-begin
-	set nocount on;
-
-	update d
-	set current_version_no = isnull(
-			(select max(v.version_number)
-			 from document_version v
-			 where v.document_id = d.document_id), 0),
-		updated_at = CURRENT_TIMESTAMP
-	from document d
-	where d.document_id in (
-		select document_id from inserted
-		union
-		select document_id from deleted
-	);
-end;
-
-
-
-create trigger TR_document_version_immutable on document_version
-after update
-as
-begin
-	set nocount on;
-
 	if exists (select 1 from inserted)
 		throw 50001, 'Document versions are immutable. Insert a new version instead.', 1;
 end;
